@@ -3148,4 +3148,5 @@ zetaglobal.net, 891, RESELLER
 zmaticoo.com, 5135004, RESELLER
 
 
+vungle.com, 676a9ddbaeb0a90011074b58, DIRECT, c107d686becd2d77
 
