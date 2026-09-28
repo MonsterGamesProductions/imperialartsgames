@@ -3115,7 +3115,7 @@ vidoomy.com, 2704434, RESELLER
 vidoomy.com, 9148331, RESELLER
 visiblemeasures.com, 1052, RESELLER
 voisetech.com, 1034, RESELLER
-vungle.com, A9_UAM, RESELLER
+, A9_UAM, RESELLER
 webeyemob.com, 70107, RESELLER
 xad.com, 241, RESELLER, 81cbf0a75a5e0e9a
 xad.com, 958, RESELLER, 81cbf0a75a5e0e9a
@@ -3151,6 +3151,9 @@ zmaticoo.com, 5135004, RESELLER
 
 
 
-vungle.com, 676a9ddbaeb0a90011074b58, DIRECT, c107d686becd2d77
+
+vungle.com, 6799b4c4ce727c001181484f, DIRECT, c107d686becd2d77
+
+
 
 
