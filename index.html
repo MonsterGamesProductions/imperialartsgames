@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Imperial Arts | Mobile game studio and publisher</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Imperial Arts is a mobile game studio and publisher with 350M+ downloads. Play City Train Driver, City Construction Simulator and more, free on Android and iPhone.">
+<link rel="canonical" href="https://imperialartsgames.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Imperial Arts"><meta property="og:url" content="https://imperialartsgames.com/">
+<meta property="og:title" content="Imperial Arts: games that move you">
+<meta property="og:description" content="Mobile games about the vehicles, machines and adventures people love. 350M+ downloads on Google Play and the App Store.">
+<meta property="og:image" content="https://imperialartsgames.com/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A red high-speed train crossing a stone viaduct below snowy mountains">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10233c">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://imperialartsgames.com/#studio","name":"Imperial Arts","legalName":"Imperial Arts Pty Ltd","url":"https://imperialartsgames.com/","logo":"https://imperialartsgames.com/img/logo.webp","image":"https://imperialartsgames.com/img/share.jpg","description":"Mobile game studio and publisher of vehicle, machine and puzzle games.","email":"imperialproductions@outlook.com","sameAs":["https://play.google.com/store/apps/dev?id=7542138271686557325","https://apps.apple.com/developer/imperial-arts-pty-ltd/id1295554512","https://www.facebook.com/imperial.arts.studios"]},
+{"@type":"WebSite","name":"Imperial Arts","url":"https://imperialartsgames.com/","publisher":{"@id":"https://imperialartsgames.com/#studio"}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&display=swap" rel="stylesheet" media="print" id="font">
+<script>/* the lettering arrives in the background, so a slow font server cannot hold up the page */
+window.FONTS = new Promise(r => { const f = document.getElementById("font"); f.onload = () => { f.media = "all"; r(); }; f.onerror = r; });</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro">
+  <div aria-hidden="true">
+    <div class="sun"></div><div class="layer far"></div><div class="layer hills"></div><div class="layer wood"></div>
+    <div class="layer poles"></div><div class="train"></div><div class="layer bridge"></div><div class="shade"></div>
+    <div class="title"><img src="img/logo.webp" alt="" width="128" height="128"><p class="name">Games that move you.</p></div>
+    <div class="load"><p>All aboard. Your train is getting ready.</p><div class="bar"><i></i></div></div>
+  </div>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+<script>
+/* The opening screen. It leaves as soon as the ride is ready, and after 3.5 seconds at the latest: the page then opens on a still
+   of the station, and the live scene fades in over it when it is done. Skip intro, or the Escape key, opens the page at once. */
+{
+  const el = document.getElementById("intro"), root = document.documentElement, bar = el.querySelector(".bar i"), t0 = performance.now();
+  let shown = 0, going = false, over = false, tell;
+  window.introOpen = new Promise(r => { tell = r; });
+  window.introStep = f => { shown = Math.max(shown, Math.min(1, f)); bar.style.transform = `translateX(${shown * 100 - 100}%)`; };
+  const open = () => { if (over) return; over = true; el.classList.add("out"); root.classList.remove("loading"); setTimeout(() => el.remove(), 800); tell(); };
+  const leave = () => { if (going) return; going = true; el.classList.add("arrive"); setTimeout(open, 900); };
+  window.introDone = () => { introStep(1); setTimeout(leave, Math.max(0, 1500 - performance.now() + t0)); };
+  if (location.hash) { el.remove(); over = true; tell(); } else {
+    root.classList.add("loading");
+    const last = () => window.STOPS || performance.now() - t0 > 9000 ? leave() : setTimeout(last, 100); /* the games must be on the page first */
+    setTimeout(last, 2600);
+    document.getElementById("skip").addEventListener("click", open);
+    addEventListener("keydown", e => { if (e.key === "Escape") open(); });
+  }
+}
+</script>
+<noscript><style>#intro, #cab, #games { display: none; }</style></noscript>
+<a class="skip" href="#games">Skip to all games</a>
+<div id="poster" aria-hidden="true"></div>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="brand" href="#start"><img src="img/logo-small.webp" id="logo" alt="" width="44" height="44"><span>Imperial Arts</span></a>
+  <nav aria-label="Main"><a href="#start" aria-current="page">Home</a><a href="#games">Games</a><a href="Privacy.html">Privacy<span> policy</span></a><a href="TermsAndUse.html">Terms<span> of use</span></a></nav>
+</header>
+
+<main>
+  <div id="line">
+    <section class="stop hero" id="start">
+      <div class="pin">
+        <h1>Games that move you.</h1>
+        <p>Creating mobile experiences around the vehicles, machines and adventures people love.</p>
+        <div class="lead-in"><a class="btn" href="#games">Explore our games</a><p class="count"><b>350M+</b> game downloads</p></div>
+      </div>
+    </section>
+    <div id="stops"></div>
+    <section class="stop total" id="city">
+      <div class="pin">
+        <h2><b data-to="350">350M+</b> game downloads</h2>
+        <p>Across <a href="https://play.google.com/store/apps/dev?id=7542138271686557325">Google Play</a> and the <a href="https://apps.apple.com/developer/imperial-arts-pty-ltd/id1295554512">Apple App Store</a>.</p>
+        <a class="btn" href="#games">See our games</a>
+      </div>
+    </section>
+  </div>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="head"><h2>Our games</h2><div id="filters" role="group" aria-label="Filter games by type"></div></div>
+      <div id="grid"></div>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title"><b data-to="350">350M+</b> downloads across Google Play and the Apple App Store</h2>
+      <ul>
+        <li><img data-icon="city.traindriver.simulator" alt="" width="96" height="96" loading="lazy"><div><b data-to="100">100M+</b> installs<h3>City Train Driver</h3></div></li>
+        <li><img data-icon="construction.simulator.forklift" alt="" width="96" height="96" loading="lazy"><div><b data-to="100">100M+</b> installs<h3>City Construction Simulator</h3></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="studio">
+    <picture><source media="(max-width: 760px)" srcset="img/worlds-phone.jpg" width="1000" height="562"><img src="img/worlds.jpg" id="worlds" alt="Scenes from the games: a passenger train, an airliner boarding, a truck, a police chase, monster trucks, an excavator loading a dump truck, the view from behind a steering wheel, and a puzzle game character" width="1920" height="1080" loading="lazy"></picture>
+    <div class="wrap">
+      <h2>We build the machines you wanted to drive as a kid</h2>
+      <div class="story">
+        <p>Imperial Arts Pty Ltd is a mobile game studio and publisher. We develop and publish free games about real vehicles and the work they do, and puzzle games to play in between.</p>
+        <p>Phones and tablets are all we work on. We want every game to be simple to start and enjoyable for anyone, whether you have five minutes or an evening.</p>
+        <p>Players around the world have downloaded our games more than 350 million times.</p>
+      </div>
+      <ul class="makes" aria-label="The games we make">
+        <li><h3>Trains and planes</h3><p>Keep to the timetable, or bring a passenger jet down in one piece.</p></li>
+        <li><h3>Heavy machines</h3><p>Dig, lift and load with excavators, trucks and forklifts.</p></li>
+        <li><h3>Driving</h3><p>Street races, monster trucks, buses, big rigs and parking.</p></li>
+        <li><h3>Puzzles</h3><p>Clear the jam, sort the colours, free the fish.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div><h2>Talk to us</h2><p>Questions about a game, or about working with us? Send us an email.</p></div>
+      <div><a class="mail" href="mailto:imperialproductions@outlook.com">imperialproductions@outlook.com</a>
+      <p class="links"><a href="https://play.google.com/store/apps/dev?id=7542138271686557325">Google Play</a><a href="https://apps.apple.com/developer/imperial-arts-pty-ltd/id1295554512">App Store</a><a href="https://www.facebook.com/imperial.arts.studios">Facebook</a></p></div>
+    </div>
+  </section>
+  <noscript><p class="wrap" style="position:relative;padding-block:40px;background:#fff">Our games are on <a href="https://play.google.com/store/apps/dev?id=7542138271686557325">Google Play</a> and the <a href="https://apps.apple.com/developer/imperial-arts-pty-ltd/id1295554512">App Store</a>.</p></noscript>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Imperial Arts Pty Ltd</span><a href="Privacy.html">Privacy policy</a><a href="TermsAndUse.html">Terms of use</a></div></footer>
+
+<div id="cab" role="group" aria-label="Train controls">
+  <nav id="map" aria-label="Stops"></nav>
+  <output id="speed" aria-hidden="true"><b>0</b> km/h</output>
+  <a class="all" href="#games">All games</a>
+  <button id="drive" type="button" disabled><i aria-hidden="true"></i><span>Getting ready</span></button>
+</div>
+
+<script>/* if one of the files below is cut off on the way, load the page once more */
+addEventListener("error", e => { try { if (e.target.tagName === "SCRIPT" && !sessionStorage.getItem("ia-again")) { sessionStorage.setItem("ia-again", "1"); location.reload(); } } catch (err) { /* storage is blocked */ } }, true);</script>
+<script src="games.js"></script>
+<script src="page.js"></script>
+<script src="film.js"></script>
+<script src="prep.js"></script>
+<script src="three.min.js"></script>
+<script src="gfx.js"></script>
+<script src="models.js"></script>
+<script src="assets.js"></script>
+<script src="world.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
